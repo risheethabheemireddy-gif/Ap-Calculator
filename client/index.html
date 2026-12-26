@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP Sum Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Sum of an arithmetic progression</h1>
+    <p class="formula">S = n(a + l) / 2</p>
+    <form id="form" novalidate>
+      <label>First term (a) <input id="a" type="number" step="any"></label>
+      <label>Last term (l) <input id="l" type="number" step="any"></label>
+      <label>Number of terms (n) <input id="n" type="number" min="1" step="1"></label>
+      <button>Calculate sum</button>
+    </form>
+    <section id="result" aria-live="polite"></section>
+    <button id="show" type="button">View calculation history</button>
+    <div class="scroll">
+      <table id="history" hidden>
+        <thead><tr><th>ID</th><th>n</th><th>a</th><th>l</th><th>Sum</th><th>Saved (UTC)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

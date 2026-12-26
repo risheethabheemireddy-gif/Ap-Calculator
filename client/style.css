@@ -1,0 +1,12 @@
+body { font-family: Georgia, serif; background: #f3f6fb; color: #17213b; margin: 0; }
+main { max-width: 40rem; margin: auto; padding: 2rem 1rem; }
+.formula { font-size: 1.8rem; border-block: 2px solid #2747a8; padding: .8rem 0; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; }
+input, button { font: inherit; padding: .6rem; border: 1px solid #7a869f; border-radius: 4px; }
+button { background: #2747a8; color: #fff; cursor: pointer; }
+#result { margin: 1.5rem 0; }
+.error { color: #a11d2b; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border-bottom: 1px solid #c5cede; padding: .4rem; text-align: right; }
