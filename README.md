@@ -1,10 +1,12 @@
-﻿# AP Sum Calculator (Client–Server)
+# AP Sum Calculator (Client–Server)
+
+**Live demo:** https://ap-calculator-80l4.onrender.com
 
 ## Aim
 Build a client–server application that computes the sum of an Arithmetic Progression and stores each calculation.
 
 ## Problem statement
-Given the number of terms n, first term a and last term l, compute S = n(a + l) / 2.
+Given the first term a, last term l and number of terms n, compute S = n(a + l) / 2.
 
 ## Architecture
 ```
@@ -16,7 +18,7 @@ Given the number of terms n, first term a and last term l, compute S = n(a + l) 
 
 | Method | URL | Purpose | Status codes |
 |---|---|---|---|
-| POST | /api/calculate | Body `{"n":10,"a":1,"l":10}` | 201, 400, 500 |
+| POST | /api/calculate | Body `{"n":5,"a":1,"l":5}` | 201, 400, 500 |
 | GET | /api/history | Latest 50 records | 200, 500 |
 
 ## Database schema
@@ -30,7 +32,7 @@ which is derived from the other columns and stored on purpose as the calculation
 | first_term | DOUBLE | Not null |
 | last_term | DOUBLE | Not null |
 | ap_sum | DOUBLE | Not null |
-| created_at | TIMESTAMP | Default current time (UTC) |
+| created_at | TIMESTAMP | Not null, default current time (UTC) |
 
 ## Setup and run (Python 3.9+)
 1. Open a terminal in the project folder.
@@ -42,19 +44,25 @@ which is derived from the other columns and stored on purpose as the calculation
 
 The database file is created automatically from `database/schema.sql`.
 
+## Deployment (Render)
+- Build command: `pip install -r server/requirements.txt gunicorn`
+- Start command: `gunicorn --chdir server app:app`
+
+On the free plan, history is cleared when the service restarts or redeploys.
+
 ## Test cases
-| n | a | l | Expected |
+| a | l | n | Expected |
 |---|---|---|---|
-| 10 | 1 | 10 | 55 |
-| 5 | -10 | -2 | -30 |
-| 4 | 1.5 | 6 | 15 |
-| 3 | -5 | 5 | 0 |
-| 1 | 7 | 7 | 7 |
-| 0 | 1 | 2 | Error: n must be positive |
-| 2.5 | 1 | 2 | Error: n must be whole |
-| 5 | (blank) | 2 | Error: enter valid numbers |
-| 1 | 2 | 9 | Error: one term needs a = l |
+| 1 | 5 | 5 | 15 |
+| 1 | 10 | 10 | 55 |
+| -10 | -2 | 5 | -30 |
+| 1.5 | 6 | 4 | 15 |
+| -5 | 5 | 3 | 0 |
+| 7 | 7 | 1 | 7 |
+| 1 | 2 | 0 | Error: n must be positive |
+| 1 | 2 | 2.5 | Error: n must be whole |
+| (blank) | 2 | 5 | Error: enter valid numbers |
+| 2 | 9 | 1 | Error: one term needs a = l |
 
 ## Assumptions
 n is at most 1,000,000,000 and terms are within ±1e15. Decimals use floating-point arithmetic.
-
