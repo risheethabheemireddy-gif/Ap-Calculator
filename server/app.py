@@ -1,4 +1,4 @@
-﻿"""AP Sum Calculator server: validates input, computes, stores and returns results."""
+"""AP Sum Calculator server: validates input, computes, stores and returns results."""
 import math
 import sqlite3
 from contextlib import closing
@@ -73,8 +73,8 @@ def calculate():
         return jsonify(error="Could not save to the database."), 500
     steps = [
         "S = n(a + l) / 2",
-        f"S = {n} * ({a:g} + ({l:g})) / 2",
-        f"S = {n * (a + l):g} / 2",
+        f"S = {n} * ({a:.15g} + ({l:.15g})) / 2",
+        f"S = {n * (a + l):.15g} / 2",
         f"S = {total:.15g}",
     ]
     return jsonify(id=row_id, sum=total, steps=steps, saved=True), 201
@@ -95,4 +95,3 @@ init_db()
 
 if __name__ == "__main__":
     app.run(port=5000)
-
